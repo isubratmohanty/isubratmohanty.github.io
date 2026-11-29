@@ -1,9 +1,18 @@
 import { useInView } from '../hooks/useInView';
 import { useTilt } from '../hooks/useTilt';
-import { FiDatabase, FiShield, FiDollarSign, FiLock, FiLayers } from 'react-icons/fi';
+import { FiDatabase, FiShield, FiDollarSign, FiLock, FiLayers, FiServer } from 'react-icons/fi';
 import './Projects.css';
 
 const PROJECTS = [
+  {
+    title: 'Amazon EKS Migration & Observability',
+    description:
+      'Migrated a microservices platform to Amazon EKS using CloudFormation, eksctl, Kubernetes, Helmfile, and kubectl with private AWS Client VPN access and authenticated APIs. Configured Grafana, Loki, and OpenTelemetry observability alongside ELK.',
+    tags: ['Amazon EKS', 'CloudFormation', 'Helmfile', 'Grafana / Loki'],
+    icon: FiServer,
+    color: '#38bdf8',
+    status: 'Shipped',
+  },
   {
     title: 'Production MongoDB Migration',
     description:
@@ -25,8 +34,8 @@ const PROJECTS = [
   {
     title: 'AWS Cost Optimization — 30–40% cost reduction',
     description:
-      'Contributed to a 30–40% reduction in AWS infrastructure expenditure through rightsizing, workload optimization, unused-resource cleanup, and lifecycle controls.',
-    tags: ['Cost Optimization', 'EC2', 'S3', 'Jenkins'],
+      'Reduced AWS infrastructure expenditure by ~30–40% through rightsizing, workload optimization, unused-resource cleanup, and lifecycle controls, plus a ~15% AWS commercial discount.',
+    tags: ['Cost Optimization', 'EC2', 'S3', 'FinOps'],
     icon: FiDollarSign,
     color: '#f59e0b',
     status: 'Shipped',
@@ -34,7 +43,7 @@ const PROJECTS = [
   {
     title: 'Private Application Access with AWS Client VPN',
     description:
-      'Implemented AWS Client VPN with Microsoft Entra ID SSO, moving approximately 20 internal applications from public access to controlled VPN/private connectivity while restructuring VPC routing, subnets, Security Groups, load balancing, DNS, and application access.',
+      'Implemented AWS Client VPN with Microsoft Entra ID SSO, moving ~20 internal applications from public access to controlled VPN/private connectivity while restructuring VPC routing, subnets, Security Groups, load balancing, DNS, and application access.',
     tags: ['AWS Client VPN', 'Entra ID', 'VPC', 'Security'],
     icon: FiLock,
     color: '#a855f7',
@@ -43,7 +52,7 @@ const PROJECTS = [
   {
     title: 'ML Training & Workflow Platform',
     description:
-      'Operate 500+ monthly ML training runs across CPU and GPU workloads using SageMaker, Temporal, and AWS Batch. Support durable orchestration, automated retries, failure recovery, and peak concurrency of 10–15 training runs and 20–30 Batch jobs.',
+      'Operate 500+ monthly ML training runs (~10–15 concurrent training workloads overall; GPU training runs on Amazon SageMaker, 6-hour to 4-day runs), with Temporal orchestration and AWS Batch (~20–30 concurrent CPU jobs).',
     tags: ['SageMaker', 'Temporal', 'AWS Batch', 'ML Platform'],
     icon: FiLayers,
     color: '#ff3621',
@@ -92,8 +101,8 @@ export default function Projects() {
       <p className="section-title">Projects</p>
       <h2 className="section-heading">Production problems I've solved</h2>
       <p className="projects__intro">
-        Five selected examples of production work across reliability, security, performance,
-        cloud efficiency, and ML platform operations.
+        Six selected examples of production work across Kubernetes, observability, reliability,
+        security, performance, cloud efficiency, and ML platform operations.
       </p>
       <ul className="projects__grid">
         {PROJECTS.map((project, i) => (

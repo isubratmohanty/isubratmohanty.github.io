@@ -64,8 +64,8 @@ export default function AIAchievements() {
           <h2 className="section-heading">AI systems built for operational outcomes</h2>
         </div>
         <p>
-          These are separate applications I built. ELK and Site24x7 are monitoring products I
-          operated; they are not represented as systems I created.
+          These are separate applications I built. Grafana, Loki, ELK, and Site24x7 are
+          platforms I operated; they are not represented as systems I created.
         </p>
       </div>
 

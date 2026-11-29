@@ -7,31 +7,31 @@ const MILESTONES = [
     title: 'Site Reliability Engineer',
     company: 'DataPoem',
     description:
-      'Own reliability across 4+ AWS environments and approximately 60 services while providing technical leadership to 4–5 engineers. Operate ML training and release platforms, lead production escalations, and contributed to approximately 60% lower MTTR through SLOs, RCA, observability, runbooks, and process improvements. Delivered private application access, security controls, BCP/DR support, and cloud cost optimization.',
-    highlights: ['70+ escalations', '500+ ML runs/mo', '100+ deploys/mo', 'AWS cost ↓30–40%'],
+      'Own reliability across 4+ AWS environments (~60 services) and lead 4–5 engineers across technical planning, mentoring, and delivery. Migrated a microservices platform to Amazon EKS (CloudFormation, eksctl, Helmfile, kubectl), set up Grafana, Loki, and OpenTelemetry alongside ELK, operate 500+ monthly ML runs and 100+ monthly deployments, contributed to ~60% lower MTTR across 70+ incidents, and reduced AWS costs by ~30–40% plus a ~15% commercial discount.',
+    highlights: ['Amazon EKS + IaC', 'Grafana / Loki / ELK', '500+ ML runs/mo', 'AWS cost ↓30–40%'],
   },
   {
     year: '2023 — 2024',
     title: 'Independent Cloud & DevOps Consultant',
     company: 'Freelance',
     description:
-      'Delivered cloud hosting, deployment architecture, application and infrastructure configuration, troubleshooting, production support, and reliability improvements for confidential client websites and applications.',
-    highlights: ['Cloud hosting', 'Deployments', 'Production support', 'Client delivery'],
+      'Delivered AWS hosting and deployments (EC2, S3, Route 53, IAM, ALB, CloudFront), Docker and Nginx setup, GitHub Actions and Jenkins CI/CD, Linux hardening, SSL/TLS, monitoring, and automated backups for confidential client applications.',
+    highlights: ['AWS Hosting', 'Docker & Nginx', 'CI/CD', 'Linux & TLS'],
   },
   {
     year: '2022 — 2023',
     title: 'Senior Infrastructure Developer',
     company: 'Cognizant',
     description:
-      'Maintained shared production infrastructure focused on availability, security, and compliance. Standardized AMI and Docker image pipelines, reducing environment drift by approximately 40%; automated vulnerability patching and improved deployment consistency.',
-    highlights: ['Infra drift ↓40%', 'Automated patching', 'Standardized images', 'Sprint Award ×2'],
+      'Maintained shared production infrastructure focused on availability, security, and compliance. Standardized AMI and Docker image pipelines, reducing environment drift by ~40%; automated vulnerability remediation and improved CI/CD reliability and deployment timelines by ~30%.',
+    highlights: ['Infra drift ↓40%', 'CI/CD timelines ↓30%', 'Standardized images', 'Sprint Award ×2'],
   },
   {
     year: '2020 — 2021',
     title: 'DevOps Engineer',
     company: 'IBM',
     description:
-      'Automated AWS provisioning with Ansible, cutting setup time by approximately 50%. Built Jenkins and Maven pipelines that increased release frequency by approximately 35%, implemented Nagios monitoring for systems operating at 99.9% uptime, and supported Docker/Kubernetes workloads.',
+      'Automated AWS provisioning with Ansible (~50% faster setup), built Jenkins and Maven CI/CD pipelines (~35% higher release frequency), implemented Nagios monitoring supporting 99.9% uptime, and supported Docker and Kubernetes workloads.',
     highlights: ['Setup time ↓50%', '99.9% uptime', 'Release freq ↑35%', 'Docker + K8s'],
   },
 ];

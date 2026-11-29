@@ -300,7 +300,7 @@ export default function EnvironmentDashboard() {
           </div>
           <FiServer aria-hidden />
         </div>
-        <div className="env-topology__flow" role="img" aria-label="Traffic flows from Route 53 and ALB to ECS APIs, Temporal orchestration, SageMaker GPU and AWS Batch CPU compute, then RDS and S3 data systems.">
+        <div className="env-topology__flow" role="img" aria-label="Traffic flows from Route 53 and ALB to EKS and ECS APIs, Temporal orchestration, SageMaker GPU and AWS Batch CPU compute, then RDS and S3 data systems.">
           {TOPOLOGY.map((node, index) => (
             <div className="env-topology__step" key={node.id}>
               <div className={`env-topology__node env-topology__node--${node.type}`}>

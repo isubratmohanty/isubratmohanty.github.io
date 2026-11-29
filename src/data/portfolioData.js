@@ -121,7 +121,7 @@ export const ENVIRONMENTS = { production, staging, development };
 
 export const TOPOLOGY = [
   { id: 'edge', label: 'Route 53 / ALB', type: 'edge' },
-  { id: 'api', label: 'ECS APIs', type: 'service' },
+  { id: 'api', label: 'EKS / ECS APIs', type: 'service' },
   { id: 'workflow', label: 'Temporal', type: 'orchestration' },
   { id: 'training', label: 'SageMaker GPU', type: 'compute' },
   { id: 'batch', label: 'AWS Batch CPU', type: 'compute' },
@@ -155,12 +155,12 @@ export const AI_SYSTEMS = [
     id: 'security-agent',
     status: 'Production CI/CD integration',
     eyebrow: 'DevSecOps at scale',
-    title: 'AI security & code-quality platform',
+    title: 'DevSecOps & code-quality platform',
     description:
-      'Built an AI-assisted platform covering approximately 50–60 GitHub repositories with High/Critical release gates and automated API documentation.',
-    architecture: ['Pull request', 'GitHub Actions', 'AI analysis', 'Release gate'],
-    proof: 'Production scale: approximately 50–60 repositories protected through CI/CD.',
-    stack: ['GitHub Actions', 'CI/CD', 'Security gates', 'API docs'],
+      'Built a Python (FastAPI, Celery, Redis) DevSecOps platform covering ~50–60 GitHub repositories with Trivy, OSV, and secret-scan release gates plus automated API documentation.',
+    architecture: ['Pull request', 'GitHub Actions', 'FastAPI / Trivy', 'Release gate'],
+    proof: 'Production scale: ~50–60 repositories protected through GitHub Actions CI/CD.',
+    stack: ['Python', 'FastAPI', 'Trivy / OSV', 'GitHub Actions'],
   },
   {
     id: 'database-agent',
