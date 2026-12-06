@@ -83,15 +83,10 @@
   align-self: flex-start;
 }
 
-.contact__submit:hover:not(:disabled) {
+.contact__submit:hover {
   background: var(--accent-dim);
   box-shadow: 0 4px 20px var(--accent-glow);
   transform: translateY(-2px);
-}
-
-.contact__submit:disabled {
-  opacity: 0.8;
-  cursor: default;
 }
 
 /* ── Right side ── */

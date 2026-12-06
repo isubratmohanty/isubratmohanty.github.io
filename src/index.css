@@ -5,22 +5,53 @@
   --border: rgba(245, 158, 11, 0.2);
   --accent: #f59e0b;
   --accent-dim: #d97706;
+  --accent-rgb: 245, 158, 11;
   --accent-glow: rgba(245, 158, 11, 0.15);
   --accent-border-hover: rgba(245, 158, 11, 0.35);
   --accent-border-strong: rgba(245, 158, 11, 0.4);
   --accent-bg-badge: rgba(245, 158, 11, 0.15);
   --accent-dot-half: rgba(245, 158, 11, 0.5);
   --text: #e2e8f0;
-  --text-muted: #94a3b8;
+  --text-muted: #adbbcf;
   --success: #22c55e;
-  --card-shadow: none;
-  --card-shadow-hover: 0 8px 32px rgba(0,0,0,0.3);
-  --grid-opacity: 0.03;
-  --nav-bg: rgba(10, 14, 20, 0.85);
+  --warning-text: #fbbf24;
+  --incident-text: #fca5a5;
+  --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+  --card-shadow-hover: 0 14px 40px rgba(0, 0, 0, 0.36), 0 0 26px rgba(245, 158, 11, 0.16);
+  --grid-opacity: 0.035;
+  --nav-bg: rgba(10, 14, 20, 0.68);
+  --glass-bg: rgba(13, 20, 33, 0.5);
+  --glass-bg-strong: rgba(15, 22, 31, 0.8);
+  --glass-bg-subtle: rgba(22, 29, 40, 0.5);
+  --glass-border: rgba(210, 225, 247, 0.16);
+  --glass-rim: rgba(226, 238, 255, 0.4);
+  --glass-shine: rgba(231, 242, 255, 0.12);
+  --glass-highlight: inset 0 1px 0 rgba(237, 244, 255, 0.2);
+  --glass-section: rgba(17, 24, 32, 0.42);
+  --glass-grid: rgba(166, 189, 225, 0.14);
+  --glass-light-warm: rgba(var(--accent-rgb), 0.34);
+  --glass-light-cool: rgba(104, 151, 246, 0.28);
+  --glass-blur: blur(12px) saturate(130%);
   --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
   --radius: 12px;
   --transition: 0.2s ease;
+}
+
+body.light {
+  --warning-text: #783f07;
+  --incident-text: #991b1b;
+  --glass-bg: rgba(255, 255, 255, 0.52);
+  --glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --glass-bg-subtle: rgba(241, 245, 249, 0.66);
+  --glass-border: rgba(49, 69, 103, 0.17);
+  --glass-rim: rgba(255, 255, 255, 0.98);
+  --glass-shine: rgba(255, 255, 255, 0.66);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --glass-section: rgba(241, 245, 249, 0.65);
+  --glass-grid: rgba(87, 107, 151, 0.12);
+  --glass-light-warm: rgba(var(--accent-rgb), 0.26);
+  --glass-light-cool: rgba(111, 153, 241, 0.25);
 }
 
 /* ── Reset ── */
@@ -42,6 +73,26 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle fixed ambient lighting behind frosted glass surfaces */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(620px circle at 14% 22%, var(--accent-glow), transparent 65%),
+    radial-gradient(560px circle at 86% 68%, rgba(59, 130, 246, 0.06), transparent 65%),
+    radial-gradient(480px circle at 50% 96%, var(--accent-glow), transparent 70%);
+}
+
+body.light::before {
+  background:
+    radial-gradient(640px circle at 14% 18%, var(--accent-glow), transparent 65%),
+    radial-gradient(580px circle at 88% 66%, rgba(59, 130, 246, 0.05), transparent 65%);
 }
 
 #root {
@@ -158,43 +209,11 @@ section {
   background: var(--accent-dim);
 }
 
-/* ── Light mode global card shadow ── */
-body.light .projects__card,
-body.light .contact__card,
-body.light .env-summary-card,
-body.light .env-panel,
-body.light .env-controls,
-body.light .ai-system,
-body.light .skills__item,
-body.light .timeline__card {
-  box-shadow: var(--card-shadow);
-}
-
-body.light .projects__card:hover,
-body.light .contact__card:hover,
-body.light .env-summary-card:hover,
-body.light .env-panel:hover,
-body.light .ai-system:hover,
-body.light .skills__item:hover,
-body.light .timeline__card:hover {
-  box-shadow: var(--card-shadow-hover);
-}
-
 /* Light mode hero gradient fix */
 body.light .hero__bg {
   background:
     radial-gradient(ellipse 80% 50% at 50% -20%, var(--accent-glow), transparent),
     linear-gradient(180deg, transparent 60%, var(--bg-deep) 100%);
-}
-
-/* Light mode skills section bg */
-body.light .skills {
-  background: #f1f5f9;
-}
-
-/* Light mode footer */
-body.light .footer {
-  background: #f1f5f9;
 }
 
 /* ── Reduced motion ── */

@@ -3,12 +3,14 @@ import { useInView } from '../hooks/useInView';
 import { FiMail, FiLinkedin, FiGithub, FiDownload, FiArrowRight, FiSend, FiPhone } from 'react-icons/fi';
 import './Contact.css';
 
+const EMAIL = 'mohanty.subrat.sm@gmail.com';
+
 const LINKS = [
   {
     icon: FiMail,
     label: 'Email',
-    value: 'mohanty.subrat.sm@gmail.com',
-    href: 'mailto:mohanty.subrat.sm@gmail.com',
+    value: EMAIL,
+    href: `mailto:${EMAIL}`,
   },
   {
     icon: FiPhone,
@@ -33,7 +35,6 @@ const LINKS = [
 export default function Contact() {
   const [ref, inView] = useInView();
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [sent, setSent] = useState(false);
 
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -45,9 +46,7 @@ export default function Contact() {
     const body = encodeURIComponent(
       `Hi Subrat,\n\n${formData.message}\n\n— ${formData.name}\n${formData.email}`
     );
-    window.open(`mailto:mohanty.subrat.sm@gmail.com?subject=${subject}&body=${body}`, '_self');
-    setSent(true);
-    setTimeout(() => setSent(false), 4000);
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -59,7 +58,7 @@ export default function Contact() {
         <div className="contact__form-side">
           <p className="contact__intro">
             Looking for an SRE who can own your production reliability? Need DevOps
-            automation or cloud cost optimization? Drop me a message.
+            automation or cloud cost optimization? Fill in the form to open a draft in your email app.
           </p>
           <form className="contact__form" onSubmit={handleSubmit}>
             <div className="contact__field">
@@ -101,14 +100,8 @@ export default function Contact() {
                 required
               />
             </div>
-            <button type="submit" className="contact__submit" disabled={sent}>
-              {sent ? (
-                <>Sent! Check your mail client</>
-              ) : (
-                <>
-                  <FiSend /> Send message
-                </>
-              )}
+            <button type="submit" className="contact__submit">
+              <FiSend aria-hidden /> Open email draft
             </button>
           </form>
         </div>

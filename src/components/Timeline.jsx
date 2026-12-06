@@ -7,7 +7,7 @@ const MILESTONES = [
     title: 'Site Reliability Engineer',
     company: 'DataPoem',
     description:
-      'Own reliability across 4+ AWS environments (~60 services) and lead 4–5 engineers across technical planning, mentoring, and delivery. Migrated a microservices platform to Amazon EKS (CloudFormation, eksctl, Helmfile, kubectl), set up Grafana, Loki, and OpenTelemetry alongside ELK, operate 500+ monthly ML runs and 100+ monthly deployments, contributed to ~60% lower MTTR across 70+ incidents, and reduced AWS costs by ~30–40% plus a ~15% commercial discount.',
+      'Own reliability across 4+ AWS environments (~60 services) and lead 4–5 engineers across technical planning, mentoring, and delivery. Deployed a microservices platform to Amazon EKS in QA using CloudFormation, eksctl, Helmfile, and kubectl, and set up Grafana, Loki, and OpenTelemetry alongside ELK. Operate 500+ monthly ML runs and support 100+ monthly deployments. Contributed to ~60% lower MTTR across 70+ incidents, reduced AWS costs by ~30–40%, and secured a ~15% commercial discount.',
     highlights: ['Amazon EKS + IaC', 'Grafana / Loki / ELK', '500+ ML runs/mo', 'AWS cost ↓30–40%'],
   },
   {

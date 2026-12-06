@@ -1,4 +1,150 @@
-/* App-level layout (Nav + main already styled in index.css / components) */
+/* App-level layout (loaded after all component styles) */
 main {
   padding: 0;
+}
+
+/* The light and grid sit behind the cards inside each section's reveal layer. */
+:is(.hero, .timeline, .projects, .ai-achievements, .environment) {
+  position: relative;
+  isolation: isolate;
+}
+
+:is(.hero, .timeline, .projects, .ai-achievements, .environment)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 18% 24%, var(--glass-light-warm), transparent 55%),
+    radial-gradient(ellipse at 85% 63%, var(--glass-light-cool), transparent 55%),
+    linear-gradient(var(--glass-grid) 1px, transparent 1px) 50% 50% / 36px 36px,
+    linear-gradient(90deg, var(--glass-grid) 1px, transparent 1px) 50% 50% / 36px 36px;
+  mask-image: radial-gradient(ellipse at center, #000 25%, transparent 76%);
+}
+
+.hero__content {
+  padding: clamp(1.25rem, 3.25vw, 2.75rem);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  background: var(--bg-card);
+}
+
+.hero__hint {
+  margin-bottom: 0;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .hero__content,
+  .timeline__card,
+  .projects__card,
+  .ai-system,
+  .env-panel,
+  .contact__card,
+  .cmd-palette {
+    background: linear-gradient(145deg, var(--glass-shine), transparent 60%), var(--glass-bg);
+    border-color: var(--glass-border);
+    border-top-color: var(--glass-rim);
+    box-shadow: var(--glass-highlight), var(--card-shadow);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+
+  /* Match the specificity of the light-theme component shadows. */
+  body.light .ai-system,
+  body.light .env-panel {
+    box-shadow: var(--glass-highlight), var(--card-shadow);
+  }
+
+  .cmd-palette {
+    background-color: var(--glass-bg-strong);
+    box-shadow: var(--glass-highlight), 0 20px 64px rgba(0, 0, 0, 0.45);
+  }
+
+  .timeline__card:hover,
+  .projects__card:hover,
+  .ai-system:hover,
+  .contact__card:hover,
+  .contact__resume-btn:hover {
+    border-color: var(--accent-border-hover);
+    box-shadow: var(--glass-highlight), var(--card-shadow-hover);
+  }
+
+  /* Nested and repeated surfaces use the finish without another blur layer. */
+  .hero__pill,
+  .ai-achievements__notice,
+  .env-controls,
+  .env-summary-card,
+  .skills__item,
+  .skills__filter:where(:not(.skills__filter--active)),
+  .env-chart,
+  .env-service,
+  .env-facts div,
+  .env-topology__node,
+  .ai-system__architecture-step span {
+    background: var(--glass-bg-subtle);
+    border-color: var(--glass-border);
+    box-shadow: var(--glass-highlight);
+  }
+
+  .skills__item:hover {
+    border-color: var(--accent);
+    box-shadow: var(--glass-highlight), var(--card-shadow-hover);
+  }
+}
+
+@media (max-width: 700px) {
+  body {
+    --glass-blur: blur(8px) saturate(120%);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :is(.hero, .timeline, .projects, .ai-achievements, .environment)::before {
+    content: none;
+  }
+
+  .hero__content,
+  .timeline__card,
+  .projects__card,
+  .ai-system,
+  .ai-achievements__notice,
+  .env-controls,
+  .env-summary-card,
+  .env-panel,
+  .contact__card,
+  .contact__input,
+  .contact__resume-btn,
+  .hero__pill,
+  .skills__item,
+  .skills__filter:where(:not(.skills__filter--active)),
+  .cmd-palette,
+  .nav--scrolled,
+  .footer {
+    background: var(--bg-card);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .env-chart,
+  .env-service,
+  .env-facts div,
+  .env-topology__node,
+  .ai-system__architecture-step span,
+  .skills {
+    background: var(--bg-elevated);
+  }
+
+  .nav__overlay,
+  .cmd-overlay {
+    backdrop-filter: none;
+  }
+
+  @media (max-width: 980px) {
+    .nav__links {
+      background: var(--bg-card);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
 }

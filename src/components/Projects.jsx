@@ -7,11 +7,11 @@ const PROJECTS = [
   {
     title: 'Amazon EKS Migration & Observability',
     description:
-      'Migrated a microservices platform to Amazon EKS using CloudFormation, eksctl, Kubernetes, Helmfile, and kubectl with private AWS Client VPN access and authenticated APIs. Configured Grafana, Loki, and OpenTelemetry observability alongside ELK.',
+      'Deployed a microservices platform to Amazon EKS in QA using CloudFormation, eksctl, Helmfile, and kubectl. Secured access with AWS Client VPN and authenticated APIs, and configured Grafana, Loki, and OpenTelemetry alongside ELK.',
     tags: ['Amazon EKS', 'CloudFormation', 'Helmfile', 'Grafana / Loki'],
     icon: FiServer,
     color: '#38bdf8',
-    status: 'Shipped',
+    status: 'Deployed to QA',
   },
   {
     title: 'Production MongoDB Migration',
@@ -25,7 +25,7 @@ const PROJECTS = [
   {
     title: 'Security Incident Response & Hardening',
     description:
-      'Responded to malicious traffic affecting a public data endpoint and led containment, network blocking, credential rotation, application configuration updates, and migration to private connectivity with no data loss.',
+      'Led the response to unauthorized traffic targeting a data service. Blocked the traffic, rotated credentials, hardened service configuration, and moved the service to private connectivity with no data loss.',
     tags: ['Incident Response', 'Security', 'Networking', 'AWS'],
     icon: FiShield,
     color: '#f87171',
@@ -73,8 +73,7 @@ function ProjectCard({ project, index }) {
         <div className="projects__card-meta">
           {status && (
             <span
-              className="projects__status"
-              style={status === 'Incident resolved' ? { color: '#f87171', borderColor: 'rgba(248,113,113,0.3)' } : undefined}
+              className={`projects__status${status === 'Incident resolved' ? ' projects__status--incident' : ''}`}
             >
               {status}
             </span>
@@ -99,9 +98,9 @@ export default function Projects() {
   return (
     <section id="projects" ref={ref} className={`projects section-reveal ${inView ? 'is-visible' : ''}`}>
       <p className="section-title">Projects</p>
-      <h2 className="section-heading">Production problems I've solved</h2>
+      <h2 className="section-heading">Platform problems I've solved</h2>
       <p className="projects__intro">
-        Six selected examples of production work across Kubernetes, observability, reliability,
+        Six selected examples across Kubernetes, observability, reliability,
         security, performance, cloud efficiency, and ML platform operations.
       </p>
       <ul className="projects__grid">

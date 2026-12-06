@@ -84,6 +84,11 @@
   border-radius: 4px;
 }
 
+.projects__status--incident {
+  color: var(--incident-text);
+  border-color: rgba(248, 113, 113, 0.3);
+}
+
 .projects__card-links {
   display: flex;
   gap: 0.4rem;
@@ -110,7 +115,6 @@
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--accent);
-  opacity: 0.5;
   font-weight: 600;
   display: block;
   margin-bottom: 0.5rem;
