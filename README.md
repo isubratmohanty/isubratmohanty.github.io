@@ -1,6 +1,6 @@
 # Subrat Mohanty — SRE Portfolio
 
-Public portfolio for [Subrat Mohanty](https://www.linkedin.com/in/subratmohanty), built with React and Vite and deployed free through GitHub Pages.
+Public portfolio for [Subrat Mohanty](https://www.linkedin.com/in/subrat-mohanty-7539aa269), built with React and Vite and deployed free through GitHub Pages.
 
 ## What this portfolio demonstrates
 

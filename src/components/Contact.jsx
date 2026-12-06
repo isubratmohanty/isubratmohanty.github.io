@@ -21,8 +21,8 @@ const LINKS = [
   {
     icon: FiLinkedin,
     label: 'LinkedIn',
-    value: 'linkedin.com/in/subratmohanty',
-    href: 'https://linkedin.com/in/subratmohanty',
+    value: 'linkedin.com/in/subrat-mohanty-7539aa269',
+    href: 'https://www.linkedin.com/in/subrat-mohanty-7539aa269',
   },
   {
     icon: FiGithub,

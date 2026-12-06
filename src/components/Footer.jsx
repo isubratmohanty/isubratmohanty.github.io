@@ -3,7 +3,7 @@ import './Footer.css';
 
 const SOCIALS = [
   { icon: FiGithub, href: 'https://github.com/isubratmohanty', label: 'GitHub' },
-  { icon: FiLinkedin, href: 'https://linkedin.com/in/subratmohanty', label: 'LinkedIn' },
+  { icon: FiLinkedin, href: 'https://www.linkedin.com/in/subrat-mohanty-7539aa269', label: 'LinkedIn' },
   { icon: FiMail, href: 'mailto:mohanty.subrat.sm@gmail.com', label: 'Email' },
 ];
 
