@@ -51,10 +51,10 @@ MIN_FILL_PCT = 90.0
 CONTACTS_LINE_1 = [
     ("+91-7008683350", None),
     ("Bengaluru, India", None),
+    ("mohanty.subrat.sm@gmail.com", "mailto:mohanty.subrat.sm@gmail.com"),
 ]
 CONTACTS_LINE_2 = [
-    ("mohanty.subrat.sm@gmail.com", "mailto:mohanty.subrat.sm@gmail.com"),
-    ("linkedin.com/in/subratmohanty", "https://linkedin.com/in/subratmohanty"),
+    ("linkedin.com/in/subrat-mohanty-7539aa269", "https://www.linkedin.com/in/subrat-mohanty-7539aa269"),
     ("github.com/isubratmohanty", "https://github.com/isubratmohanty"),
     ("isubratmohanty.github.io", "https://isubratmohanty.github.io"),
 ]
@@ -278,7 +278,6 @@ REQUIRED_RESUME_TERMS = (
 )
 
 SLASH_TOKEN_RE = re.compile(r"\b[A-Za-z0-9]+/[A-Za-z0-9]+\b")
-ALLOWED_SLASH_TOKENS = {"CI/CD", "com/in", "in/subratmohanty", "com/isubratmohanty"}
 DATAPOEM_BULLET_COUNT = 7
 
 COVER_LETTER_PARAGRAPHS = [
@@ -763,10 +762,11 @@ def check_text_rules(text: str, *, source: str, is_resume: bool) -> None:
     if missing:
         raise RuntimeError(f"{source}: missing required terms: {missing}")
 
-    bad_slashes = [
-        token for token in SLASH_TOKEN_RE.findall(normalized)
-        if token not in ALLOWED_SLASH_TOKENS
-    ]
+    ats_text = normalized
+    for label, url in ALL_CONTACTS:
+        if url:
+            ats_text = ats_text.replace(label, "")
+    bad_slashes = [token for token in SLASH_TOKEN_RE.findall(ats_text) if token != "CI/CD"]
     if bad_slashes:
         raise RuntimeError(f"{source}: slash-joined ATS tokens found: {bad_slashes}")
 
